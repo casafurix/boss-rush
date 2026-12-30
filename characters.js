@@ -79,7 +79,52 @@ const BOSS = [
     <path fill="#9b5a2c" d="M48 168V92c0-36 20-56 52-56s52 20 52 56v76Z"/><path d="M74 42v126M100 36v132M126 42v126" stroke="#7a4219" stroke-width="4"/>
     <path fill="#3b3f78" d="M48 112h104v9H48zM48 148h104v9H48z"/>${stare([[78, 84], [122, 84]], 14)}
     <path d="M60 62l26 8M140 62l-26 8" stroke="#1c2050" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="112" r="11" fill="#ffc928"/><path fill="#1c2050" d="M100 105a4 4 0 0 1 3 7l2 8h-10l2-8a4 4 0 0 1 3-7Z"/>
-    <path d="M166 122q20 4 18-14" stroke="#84809f" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="168" y="74" width="30" height="38" rx="3" fill="#fff"/><path d="M174 84h18M174 92h18M174 100h10" stroke="#1c2050" stroke-width="3"/>`
+    <path d="M166 122q20 4 18-14" stroke="#84809f" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="168" y="74" width="30" height="38" rx="3" fill="#fff"/><path d="M174 84h18M174 92h18M174 100h10" stroke="#1c2050" stroke-width="3"/>`,
+  // The Collider: two heads squeezed into one bucket
+  `${sh}<path d="M70 92C62 60 44 66 46 40M130 92c8-32 26-26 24-52" stroke="#8d7be8" stroke-width="30" stroke-linecap="round" fill="none"/>
+    <circle cx="50" cy="48" r="33" fill="#8d7be8"/><circle cx="150" cy="48" r="33" fill="#1fa3a3"/><path d="M130 94c4-22 14-26 18-34" stroke="#1fa3a3" stroke-width="30" stroke-linecap="round" fill="none"/>
+    <path d="M30 34q6-10 16-12M166 24q10 6 12 14" stroke="#fff" opacity=".45" stroke-width="6" stroke-linecap="round" fill="none"/>
+    ${stare([[44, 46], [70, 46], [130, 46], [156, 46]], 10)}<path d="M48 66q10-7 18 0M134 66q9-7 18 0" stroke="#1c2050" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path fill="#5a67ea" d="M34 92h132l-14 74q-1 4-6 4H54q-5 0-6-4Z"/><path fill="#424cc9" d="M136 92h30l-14 74q-1 4-6 4h-26Z"/><rect x="26" y="84" width="148" height="18" rx="9" fill="#7f8af5"/>
+    <text x="96" y="148" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="38" fill="#fff">#7</text>`,
+  // The Pincer: a crab closing in from both sides
+  `${sh}<path d="M52 138l-24 24M70 148l-14 20M148 138l24 24M130 148l14 20" stroke="#b5301f" stroke-width="10" stroke-linecap="round"/>
+    <path d="M48 112Q16 104 26 70M152 112q32-8 22-42" stroke="#d93d2b" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <path fill="#ff5d47" d="M30 78C2 70-2 34 22 16c2 14 6 20 12 26 4-8 8-14 18-18 10 26 2 50-22 54ZM170 78c28-8 32-44 8-62-2 14-6 20-12 26-4-8-8-14-18-18-10 26-2 50 22 54Z"/>
+    <path d="M80 84V60M120 84V60" stroke="#d93d2b" stroke-width="9"/>
+    <path fill="#ff5d47" d="M38 118c0-28 26-44 62-44s62 16 62 44-26 40-62 40-62-12-62-40Z"/><path fill="#d93d2b" d="M40 128c30 18 92 18 120-2-4 22-28 32-60 32s-56-8-60-30Z"/>
+    ${stare([[80, 54], [120, 54]], 14)}<path d="M82 112q18 14 36 0" stroke="#1c2050" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="62" cy="104" r="6" fill="#ffb9ab"/><circle cx="138" cy="104" r="6" fill="#ffb9ab"/>`,
+  // The Overflow: a pancake stack that won't stop growing
+  `<ellipse cx="100" cy="168" rx="86" ry="9" fill="#c9cef5"/><ellipse cx="100" cy="164" rx="86" ry="9" fill="#fff"/>
+    ${[[98, 148], [106, 126], [94, 104], [104, 82], [92, 60]].map(([x, y]) => `<rect x="${x - 66}" y="${y - 10}" width="132" height="24" rx="12" fill="#b8661f"/><rect x="${x - 66}" y="${y - 13}" width="132" height="19" rx="9.5" fill="#f3b25c"/>`).join('')}
+    <path fill="#8a3f12" d="M34 48q58-16 116 0 8 6 2 14-8 6-10 18t-8 10-6-16-12-8-10 6-1 30-10 6-4-30-14-8-14 6-4 14-10 4-4-20-12-10-2-14Z"/>
+    <rect x="76" y="24" width="38" height="24" rx="5" transform="rotate(-7 95 36)" fill="#ffe27a"/><path d="M80 30l30-4" stroke="#fff8d6" stroke-width="5" stroke-linecap="round"/>
+    ${stare([[80, 112], [122, 112]], 14)}<ellipse cx="102" cy="138" rx="12" ry="9" fill="#1c2050"/>`,
+  // The Upside-Down Tree: roots in the air, leaves on the floor
+  `${sh}<g fill="none" stroke="#8a5226" stroke-linecap="round"><path stroke-width="24" d="M100 104V52"/><path stroke-width="11" d="M100 56Q92 30 66 28M100 56q8-28 36-28M100 52V14"/><path stroke-width="7" d="M70 28q-12 0-18-12M132 28q14 0 18-12M80 32q-14 8-24 8M122 32q12 8 24 8"/></g>
+    <path fill="#249566" d="M100 90c14-14 40-10 46 8 24-2 38 20 26 38 6 20-18 34-36 26-16 14-46 12-56 0-22 8-46-6-40-28-14-18 2-40 24-36 4-16 24-20 36-8Z"/>
+    <path fill="#37b27b" d="M94 94c12-10 32-8 38 6 18 0 28 16 20 30 2 16-16 24-30 18-14 10-34 8-44-2-18 6-34-6-30-22-8-14 4-28 20-26 4-10 16-14 26-4Z"/>
+    ${stare([[80, 122], [120, 122]], 13)}<path d="M88 146q12-8 24 0" stroke="#1c2050" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="48" cy="140" r="6" fill="#ff5d47"/><circle cx="152" cy="142" r="6" fill="#ff5d47"/><circle cx="142" cy="108" r="5" fill="#ff5d47"/>`,
+  // The Cycle: a snake that caught its own tail
+  `${sh}<circle cx="100" cy="98" r="54" fill="none" stroke="#249566" stroke-width="34"/><circle cx="100" cy="95" r="54" fill="none" stroke="#37b27b" stroke-width="26"/>
+    <circle cx="100" cy="95" r="54" fill="none" stroke="#ffc928" stroke-width="10" stroke-dasharray="12 22.2" stroke-linecap="round"/>
+    <path fill="#37b27b" d="M46 60C44 28 74 10 104 16c30 4 44 22 40 40-4 16-26 22-46 18-14-2-18 12-30 12S48 74 46 60Z"/><path fill="#249566" d="M98 74c20 4 42-2 46-18l4 6c-2 20-24 28-46 24Z"/>
+    <path d="M142 62q18-2 24 10" stroke="#ff5d47" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M118 60l5 9 5-9Z" fill="#fff"/>
+    ${stare([[80, 40], [112, 38]], 13)}<path d="M66 24l18 5M124 20l-16 6" stroke="#1c2050" stroke-width="5" stroke-linecap="round"/>`,
+  // The Recursion: a nesting doll, opened
+  `${sh}<path fill="#e8413a" d="M34 116h132c0 34-18 54-66 54s-66-20-66-54Z"/><path fill="#b92a2c" d="M132 116h34c0 34-18 54-66 54 24-8 32-26 32-54Z"/><ellipse cx="100" cy="116" rx="66" ry="12" fill="#8f1f27"/>
+    <path fill="#ffc928" d="M52 116c0-24 8-30 12-46C68 44 82 34 100 34s32 10 36 36c4 16 12 22 12 46-20 10-76 10-96 0Z"/><path fill="#eda200" d="M126 48c6 6 8 12 10 22 4 16 12 22 12 46-8 4-20 6-32 7 16-20 18-46 10-75Z"/>
+    <ellipse cx="100" cy="72" rx="27" ry="25" fill="#ffe6cf"/><path fill="#1c2050" d="M73 68c2-16 12-23 27-23s25 7 27 23q-16-2-27-14-11 12-27 14Z"/>
+    ${stare([[89, 74], [111, 74]], 8)}<path d="M94 87q6 5 12 0" stroke="#d93d2b" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path fill="#fff3c9" d="M82 122v-9c0-11 8-17 18-17s18 6 18 17v9q-18 3-36 0Z"/><circle cx="94" cy="110" r="3" fill="#1c2050"/><circle cx="106" cy="110" r="3" fill="#1c2050"/>
+    <g transform="rotate(14 160 40)"><path fill="#e8413a" d="M134 52c0-24 10-38 28-38s28 14 28 38Z"/><ellipse cx="162" cy="52" rx="28" ry="6" fill="#8f1f27"/></g>
+    <g fill="#ffc928"><circle cx="70" cy="146" r="7"/><circle cx="100" cy="152" r="7"/><circle cx="130" cy="146" r="7"/></g>`,
+  // The Judge: an owl in a wig
+  `${sh}<path d="M82 156v10M118 156v10" stroke="#eda200" stroke-width="10" stroke-linecap="round"/><path fill="#2b318f" d="M42 96c0-44 22-70 58-70s58 26 58 70-22 64-58 64-58-20-58-64Z"/><path fill="#1c2050" d="M140 48c12 12 18 28 18 48 0 44-22 64-58 64 36-12 50-60 40-112Z"/>
+    <path fill="#fff" d="M80 116h40l-8 36q-12 8-24 0Z"/>
+    <g fill="#d9dcf2">${[[46, 58], [40, 78], [42, 98], [154, 58], [160, 78], [158, 98]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="14"/>`).join('')}</g><g fill="#fff">${[[60, 38], [80, 25], [100, 21], [120, 25], [140, 38]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="16"/>`).join('')}</g>
+    <circle cx="78" cy="78" r="23" fill="#ffe9b0"/><circle cx="122" cy="78" r="23" fill="#ffe9b0"/>${stare([[78, 78], [122, 78]], 15)}<path fill="#ffc928" d="M90 92h20l-10 18Z"/><path d="M60 58l26 8M140 58l-26 8" stroke="#1c2050" stroke-width="6" stroke-linecap="round"/>
+    <g transform="rotate(24 172 130)"><rect x="168" y="118" width="8" height="46" rx="4" fill="#8a5226"/><rect x="154" y="104" width="36" height="22" rx="5" fill="#a3602d"/></g>`
 ]
 const hero = (who, cls = '') => `<svg class="hero-fig ${cls}" viewBox="-64 -110 128 114" aria-hidden="true">${HERO[who]}</svg>`
 const boss = i => `<svg class="boss-fig" viewBox="0 0 200 180" aria-hidden="true">${BOSS[i]}</svg>`

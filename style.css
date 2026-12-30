@@ -137,3 +137,16 @@ footer{position:relative;background:var(--night);color:#fff;padding:80px 0 60px;
 @media (max-width:860px){.camp .wrap,.two{grid-template-columns:minmax(0,1fr)}.stage{margin-top:-40px;height:430px}.phase{grid-template-columns:96px minmax(0,1fr);gap:12px}table{min-width:640px}}
 @media (max-width:600px){body{font-size:17px}.bar{gap:12px}.bar .btn{font-size:16px;padding-inline:13px}#pct{display:none}.phase{grid-template-columns:minmax(0,1fr);gap:0}.mug{width:108px;margin:0 0 -12px 14px;z-index:1}details.ph>summary,.in{padding-left:18px;padding-right:18px}.fight{grid-template-columns:minmax(0,1fr);padding:22px 18px}.fight .pic{width:170px}.season .peek{width:84px;top:-44px}.stage{height:390px}fieldset{grid-template-columns:1fr}}
 @media print{.bar,.stage,.camp,.btn,.parade,.rest{display:none!important}}
+
+/* Tracks and the redo pile */
+[hidden]{display:none!important}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}.tabs button{border:0;border-radius:14px;min-height:46px;padding:6px 18px 4px;font:700 18px/1.2 "Baloo 2",sans-serif;background:#1c2050;color:#fff;cursor:pointer}.tabs button[aria-pressed=true]{background:#ffc928;color:#1c2050;box-shadow:0 4px 0 #b87a00}
+.intro>.tabs+p{font-size:20px;line-height:1.45;margin:16px 0 22px;font-weight:600;max-width:40ch}
+.redo{background:var(--paper);border-radius:24px;padding:20px 26px 22px;margin-bottom:28px}.redo ul{list-style:none;padding:0;margin-top:12px}.redo li{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;padding:12px 0;border-top:2px solid var(--tint)}.redo li a{font-weight:700;font-size:19px}.redo li span{color:var(--soft);font-size:16px;flex:1}.redo p{color:var(--soft)}
+.nudge summary{font:400 17px Mukta,sans-serif;color:var(--soft);min-height:32px;width:fit-content;text-decoration:underline;text-underline-offset:3px;text-decoration-style:dotted}.nudge p{padding-bottom:6px}
+.steps .clue{display:none;appearance:auto;width:100%;max-width:560px;height:auto;min-height:44px;margin-top:10px;padding:8px 14px;border:0;border-radius:12px;background:var(--tint);cursor:text}.steps li.ok .clue{display:block}
+#logTrack{margin-bottom:12px}
+html:not(:has(#t-dsa:not([hidden]))) .pace{background:var(--tint)}
+.days.five{grid-template-columns:repeat(5,1fr)}
+@media (max-width:1000px){.days.five{grid-template-columns:88px 1fr}}
+@media (max-width:600px){.redo{padding:18px}.redo li a{flex:1 1 100%}.redo li span{flex:1 1 100%;margin-top:-8px}#logTrack{grid-template-columns:1fr 1fr}}

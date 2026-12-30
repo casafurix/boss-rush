@@ -86,3 +86,86 @@ const LV = {
  beginner:'Start at phase 1 and take it slowly. Do the linear algebra videos first, and expect makemore to need two passes.',
  okay:'Start at phase 1 and follow it as written. Use the maths videos only when something stops you.',
  strong:'Try micrograd from memory first. If it takes one evening, skim the rest of phase 1 and go to phase 2.'}
+
+/* ---------- DSA track ---------- */
+// A LeetCode problem. The third part is a nudge, hidden until asked for. Keys start with lc-, which also puts them in the redo pile.
+const lc = (slug, t, diff, nudge) => ['lc-' + slug, t, nudge, `https://leetcode.com/problems/${slug}/`, `LeetCode, ${diff.toLowerCase()}`]
+const DHITS = ['Solved two unseen problems, no hints', 'Explained the pattern out loud', 'Cleared this phase\'s redo pile']
+const drill = t => `I just finished a set of LeetCode problems on ${t}. Pick one medium problem on it that isn't in the NeetCode 150, and give me 25 minutes. Give hints only when I ask, one at a time, and never the full solution. Then review my code and ask me for its time and space cost.`
+// New phases go at the end of P: saved boss hits are stored by position.
+P.push(
+ {t:'Arrays and hashing', boss:'The Collider', taunt:'Two keys, one bucket, no manners.', h:8, why:'Most problems get easier once you can look things up instantly.', hits:DHITS, s:[
+  ['neetmap','Look over the whole map','One page that shows which topics lead to which. Come back here for a short video whenever a topic is new to you, before you try its problems.','https://neetcode.io/roadmap','NeetCode roadmap'],
+  lc('contains-duplicate','Contains Duplicate','Easy','What could you remember about the numbers you have already passed?'),
+  lc('valid-anagram','Valid Anagram','Easy','The order of the letters doesn\'t matter. What does?'),
+  lc('two-sum','Two Sum','Easy','Standing on one number, you know exactly which other number you need. Have you seen it?'),
+  lc('group-anagrams','Group Anagrams','Medium','What could two anagrams share that you could use as a label?'),
+  lc('top-k-frequent-elements','Top K Frequent Elements','Medium','A count can never be larger than the length of the list. Can that save you a sort?'),
+  lc('product-of-array-except-self','Product of Array Except Self','Medium','Split the answer into everything on the left and everything on the right.'),
+  lc('longest-consecutive-sequence','Longest Consecutive Sequence','Medium','Only start counting from a number that begins a run. How can you tell?')],
+  proof:'Two medium problems on this topic that you\'ve never seen, 25 minutes each, solved without hints.', ask:drill('arrays and hashing')},
+ {t:'Two pointers and sliding window', boss:'The Pincer', taunt:'Closes in from both sides.', h:9, why:'Turns a slow loop inside a loop into a single pass.', hits:DHITS, s:[
+  lc('valid-palindrome','Valid Palindrome','Easy','Read it from both ends at once.'),
+  lc('best-time-to-buy-and-sell-stock','Best Time to Buy and Sell Stock','Easy','If you sold today, which earlier day would you wish you had bought on?'),
+  lc('two-sum-ii-input-array-is-sorted','Two Sum II','Medium','It\'s sorted. If the total is too big, which end should move?'),
+  lc('3sum','3Sum','Medium','Fix one number and you have a problem you already solved. Watch for repeats.'),
+  lc('container-with-most-water','Container With Most Water','Medium','Which wall is holding you back? Moving the other one can\'t help.'),
+  lc('longest-substring-without-repeating-characters','Longest Substring Without Repeating Characters','Medium','Grow on the right. When something breaks, shrink from the left.'),
+  lc('longest-repeating-character-replacement','Longest Repeating Character Replacement','Medium','In any window, which letters are cheapest to change?')],
+  proof:'Two medium problems on this topic that you\'ve never seen, 25 minutes each, solved without hints.', ask:drill('two pointers and sliding window')},
+ {t:'Stacks and binary search', boss:'The Overflow', taunt:'Just one more on top. It\'ll be fine.', h:9, why:'Two small tools that turn up inside much bigger problems.', hits:DHITS, s:[
+  lc('valid-parentheses','Valid Parentheses','Easy','Which open bracket has to close first?'),
+  lc('evaluate-reverse-polish-notation','Evaluate Reverse Polish Notation','Medium','When you meet an operator, which two numbers does it want?'),
+  lc('min-stack','Min Stack','Medium','What was the minimum at the moment each item was added?'),
+  lc('daily-temperatures','Daily Temperatures','Medium','Keep the days that are still waiting for a warmer one.'),
+  lc('binary-search','Binary Search','Easy','Write it from memory. Decide first whether the right end is included.'),
+  lc('search-a-2d-matrix','Search a 2D Matrix','Medium','Unroll the rows into one long sorted list.'),
+  lc('koko-eating-bananas','Koko Eating Bananas','Medium','Don\'t search the piles. Search the possible speeds.'),
+  lc('find-minimum-in-rotated-sorted-array','Find Minimum in Rotated Sorted Array','Medium','Compare the middle with the right end. Which half is out of order?')],
+  proof:'Two medium problems on this topic that you\'ve never seen, 25 minutes each, solved without hints.', ask:drill('stacks and binary search')},
+ {t:'Linked lists and trees', boss:'The Upside-Down Tree', taunt:'Root at the top. Leaves at the bottom. Don\'t ask.', h:9, why:'Where recursion stops being scary.', hits:DHITS, s:[
+  lc('reverse-linked-list','Reverse Linked List','Easy','Draw three boxes. What must you save before you turn an arrow around?'),
+  lc('merge-two-sorted-lists','Merge Two Sorted Lists','Easy','A pretend first node saves you a lot of special cases.'),
+  lc('linked-list-cycle','Linked List Cycle','Easy','Two runners on a circular track, one faster. What happens?'),
+  lc('invert-binary-tree','Invert Binary Tree','Easy','Do one node\'s work, then trust the function for the rest.'),
+  lc('maximum-depth-of-binary-tree','Maximum Depth of Binary Tree','Easy','If both children told you their depth, what is yours?'),
+  lc('binary-tree-level-order-traversal','Binary Tree Level Order Traversal','Medium','How many nodes are in the queue when a new level starts?'),
+  lc('validate-binary-search-tree','Validate Binary Search Tree','Medium','Checking the parent isn\'t enough. What range is each node allowed?'),
+  lc('lowest-common-ancestor-of-a-binary-search-tree','Lowest Common Ancestor of a Binary Search Tree','Medium','Walk down from the root. Where do the two paths part?')],
+  proof:'Two medium problems on this topic that you\'ve never seen, 25 minutes each, solved without hints.', ask:drill('linked lists and trees')},
+ {t:'Heaps and graphs', boss:'The Cycle', taunt:'Has been following itself for years.', h:9, why:'Grids, maps and dependencies are all graphs underneath.', hits:DHITS, s:[
+  lc('kth-largest-element-in-a-stream','Kth Largest Element in a Stream','Easy','You only ever need to keep k numbers. Which one do you throw out?'),
+  lc('kth-largest-element-in-an-array','Kth Largest Element in an Array','Medium','Same idea as the last one, all at once.'),
+  lc('number-of-islands','Number of Islands','Medium','When you find land, sink the whole island before moving on.'),
+  lc('rotting-oranges','Rotting Oranges','Medium','Every rotten orange spreads at the same time. Start from all of them.'),
+  lc('clone-graph','Clone Graph','Medium','How will you know you have already copied a node?'),
+  lc('course-schedule','Course Schedule','Medium','When is it impossible to finish? Look for a loop.')],
+  proof:'Two medium problems on this topic that you\'ve never seen, 25 minutes each, solved without hints.', ask:drill('heaps and graphs')},
+ {t:'Backtracking and dynamic programming', boss:'The Recursion', taunt:'Open it up. There\'s another one inside.', h:11, why:'The part most people dread. Go slowly, and draw the choices.', hits:DHITS, s:[
+  lc('subsets','Subsets','Medium','Each item is either in or out. Draw that as a tree.'),
+  lc('combination-sum','Combination Sum','Medium','Same tree, but you may pick the same item again.'),
+  lc('word-search','Word Search','Medium','Mark the square, explore, then unmark it on the way back.'),
+  lc('climbing-stairs','Climbing Stairs','Easy','Where could you have been one move ago?'),
+  lc('house-robber','House Robber','Medium','At each house: take it, or skip it. What do you need to remember?'),
+  lc('coin-change','Coin Change','Medium','If the last coin was a 5, what smaller amount is left to solve?'),
+  lc('longest-increasing-subsequence','Longest Increasing Subsequence','Medium','What is the best run that ends exactly here?')],
+  proof:'Two medium problems on this topic that you\'ve never seen, 25 minutes each, solved without hints.', ask:drill('backtracking and dynamic programming')},
+ {t:'Codeforces, when you want a harder game', boss:'The Judge', taunt:'Wrong answer on test 2.', side:true, h:45, why:'Trains observation and speed. Optional, and best after phase 3.', hits:['Ten 800-rated solved unaided','One contest finished','One upsolved after a contest'], s:[
+  ['cf-first','Get one solution accepted','A famous easy one, to learn how input, output and submitting work here.','https://codeforces.com/problemset/problem/4/A','Codeforces 4A, Watermelon'],
+  ['cf-800','Do the 800 set from CP-31','31 problems at each rating. Give each one 45 minutes before you read the solution. Move up when you solve about 7 in 10 alone.','https://www.tle-eliminators.com/cp-sheet','CP-31 sheet','https://codeforces.com/blog/entry/139079','the post explaining it'],
+  ['cf-1000','Then 900 and 1000','Mix the two, so you can\'t guess the difficulty.','https://www.tle-eliminators.com/cp-sheet','CP-31 sheet'],
+  ['cf-contest','Enter one Division 4 or Division 3 contest','Your rank doesn\'t matter. Finish one more problem afterwards that you couldn\'t do in time.','https://codeforces.com/contests','Codeforces contests'],
+  ['cf-1200','Work through 1100 and 1200','Plenty for sharp problem solving. Go further only if you enjoy it.','https://www.tle-eliminators.com/cp-sheet','CP-31 sheet']],
+  proof:'Ten problems rated 800 solved without help, one contest entered, and one problem you finished after the contest ended.',
+  ask:'I am stuck on a Codeforces problem and will paste it. Ask what I noticed in the examples first. Then give me one small observation at a time, not the solution.'}
+)
+const DSEASONS = [
+  {t: 'Learn the patterns', p: [8, 9, 10], d: 'One topic at a time, so you start to recognise what a problem is asking for.'},
+  {t: 'Trees, graphs and hard choices', p: [11, 12, 13], d: 'Recursion does the heavy lifting here. Trust it.'},
+  {t: 'Extra levels', p: [14], d: 'A side quest. Skip it, or dip in on a free weekend.'}
+]
+// To add a track: push its phases to P, then describe it here. `first` is the number its first phase shows.
+const TRACKS = [
+  {id: 'llm', name: 'LLM engineering', first: 0, seasons: SEASONS, blurb: 'From using models to building them. Make each idea yourself, then prove it on your own Raspberry Pi.'},
+  {id: 'dsa', name: 'DSA', first: 1, seasons: DSEASONS, blurb: 'Forty-three problems, one pattern at a time. Try for 25 minutes, read the answer, then solve it again days later.'}
+]

@@ -1,0 +1,4 @@
+private/
+.DS_Store
+boss-rush-progress*.json
+llm-path-progress*.json

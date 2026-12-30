@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="A guided, step-by-step learning path from using language models to building small, fast ones yourself.">
+<meta name="description" content="Learn hard things one boss at a time. Guided tracks for LLM engineering and DSA, with streaks, redos and three small weights for company.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#8fd3f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b2152" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-512.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta property="og:title" content="From using models to building them">
-<meta property="og:description" content="A guided path into LLM engineering.">
+<meta property="og:title" content="Boss Rush">
+<meta property="og:description" content="Learn hard things one boss at a time: LLM engineering and DSA.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://casafurix.github.io/llm-path/preview.png">
+<meta property="og:image" content="https://casafurix.github.io/boss-rush/preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<title>From using models to building them</title>
+<title>Boss Rush</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -29,11 +29,12 @@
 
 <header class="hero">
   <div class="intro">
-    <h1>From using models to building them</h1>
-    <p>Eight phases, eight bosses, and three small weights to keep you company. Build each idea yourself, then prove it on your own Raspberry Pi.</p>
+    <h1>Boss Rush</h1>
+    <div class="tabs" role="group" aria-label="Choose a track"></div>
+    <p id="blurb"></p>
     <div class="note-card" aria-live="polite"><span id="nxWhy"></span><strong id="nxTitle"></strong><a class="btn" id="nxGo" href="#path">Take me there</a></div>
   </div>
-  <div class="stage"><svg id="scene" role="group" aria-label="Trail map of the eight phases"><g id="land"></g><g id="folk"></g></svg><div id="say" role="status"></div></div>
+  <div class="stage"><svg id="scene" role="group" aria-label="Trail map of the phases"><g id="land"></g><g id="folk"></g></svg><div id="say" role="status"></div></div>
   <button class="rest" id="rest" type="button" aria-pressed="false">Let them rest</button>
 </header>
 
@@ -48,12 +49,13 @@
   <div class="log">
     <div class="timer"><output id="clock">20:00</output><div><button class="btn" type="button" id="start">Start 20 minutes</button><button class="btn ghost" type="button" id="drop" hidden>Discard</button><p class="small" id="clockText">Twenty minutes is a full session. Stop there with a clear conscience.</p></div></div>
     <form id="form">
+      <fieldset id="logTrack"><legend>Which track?</legend></fieldset>
       <fieldset><legend>What did you do?</legend>
         <label class="pick"><input type="radio" name="kind" value="study" checked><span>Studied or built <b>10 XP</b></span></label>
         <label class="pick"><input type="radio" name="kind" value="recall"><span>Rebuilt it from memory <b>30 XP</b></span></label>
       </fieldset>
       <label for="mins">Minutes</label><input id="mins" type="number" inputmode="numeric" min="20" max="600" value="20" required>
-      <label for="noteIn">Next time, start by</label><textarea id="noteIn" rows="2" maxlength="300" required placeholder="opening engine.py and fixing the backward pass for tanh"></textarea>
+      <label for="noteIn">Next time, start by</label><textarea id="noteIn" rows="2" maxlength="300" required placeholder="the exact first thing to do, so you can start without thinking"></textarea>
       <button class="btn" type="submit">Log it</button>
     </form>
     <details class="past"><summary>Past sessions</summary><ul id="past"></ul></details>
@@ -62,7 +64,31 @@
 
 <div id="path"></div>
 
-<section class="plain"><div class="wrap">
+<section class="plain" data-only="dsa"><div class="wrap">
+  <h2>How to solve a problem</h2>
+  <p class="lead">Most people jump between random problems, get stuck for hours, read the answer and never go back. Do this instead.</p>
+  <dl class="days five">
+    <dt>Try</dt><dd>25 minutes with no help. Begin with the slow, obvious answer. 45 minutes on Codeforces.</dd>
+    <dt>Peek</dt><dd>Still stuck? Read the solution, without guilt. That's what it's there for.</dd>
+    <dt>Hide</dt><dd>Close it, and write the code from memory. Reading alone won't stick.</dd>
+    <dt>Note</dt><dd>One line: the clue was this, so the trick was that. There's a box for it under each problem.</dd>
+    <dt>Redo</dt><dd>Solve it again after 3 days, and after 2 weeks. The redo pile keeps track for you.</dd>
+  </dl>
+</div></section>
+
+<section class="plain tint" data-only="dsa"><div class="wrap">
+  <h2>A week that fits around work</h2>
+  <p class="lead">Any three sessions keep your streak alive, from either track. This is what a good week looks like.</p>
+  <div class="scroll"><table>
+    <tr><th>Sessions</th><th>What to do</th></tr>
+    <tr><td><b>3 × 45 minutes</b></td><td>DSA: one redo, then one new problem</td></tr>
+    <tr><td><b>3 × 30 to 45 minutes</b></td><td>LLM engineering: your next step</td></tr>
+    <tr><td><b>1 × 60 minutes</b></td><td>Codeforces, only if you feel like it</td></tr>
+    <tr class="aim"><td><b>A bad week</b></td><td>One redo, one LLM session, and a pause token</td></tr>
+  </table></div>
+</div></section>
+
+<section class="plain" data-only="llm"><div class="wrap">
   <h2>Your first week</h2>
   <p class="lead">About 8 hours. If you have less time, spread it over two weeks and keep the order.</p>
   <dl class="days">
@@ -76,15 +102,15 @@
   </dl>
 </div></section>
 
-<section class="plain tint"><div class="wrap">
+<section class="plain pace"><div class="wrap">
   <h2>Your pace</h2>
   <div class="two">
     <div><h3><label for="hrs">Hours you can give each week</label></h3><input id="hrs" type="range" min="1" max="30" step="1"><output id="pace" for="hrs"></output><p class="small">The hours are rough guesses, not measurements. Side quests aren't counted. Trust your own pace after phase 1.</p></div>
-    <div><h3 id="lvlh">Where are you with Python and maths?</h3><div class="seg" role="group" aria-labelledby="lvlh" id="lvl"></div><p class="small" id="lvlText" aria-live="polite"></p></div>
+    <div data-only="llm"><h3 id="lvlh">Where are you with Python and maths?</h3><div class="seg" role="group" aria-labelledby="lvlh" id="lvl"></div><p class="small" id="lvlText" aria-live="polite"></p></div>
   </div>
 </div></section>
 
-<section class="plain"><div class="wrap">
+<section class="plain" data-only="llm"><div class="wrap">
   <h2>How to learn with AI without skipping the learning</h2>
   <p class="lead">Pairing with AI gets you a finished product quickly, but not the skill. So write phases 1 to 4 by hand. Stanford's CS336 has the same worry: it allows AI for concepts and low-level questions, bans using it to solve the assignments, and strongly suggests turning autocomplete off.</p>
   <div class="two">
@@ -93,7 +119,7 @@
   </div>
 </div></section>
 
-<section class="plain tint"><div class="wrap">
+<section class="plain tint" data-only="llm"><div class="wrap">
   <h2>Where these skills are used</h2>
   <p class="lead">Four kinds of work, from the outside of a model to the inside. The path covers the middle two.</p>
   <div class="scroll"><table>
@@ -105,7 +131,7 @@
   </table></div>
 </div></section>
 
-<section class="plain"><div class="wrap">
+<section class="plain" data-only="llm"><div class="wrap">
   <h2>Explain it simply</h2>
   <p class="lead">If you can't explain it, you've only watched it. End every phase this way.</p>
   <div class="two">
@@ -119,7 +145,7 @@
   <p id="backupText"></p>
   <div class="row"><button class="btn" type="button" id="export">Download backup</button><label class="btn ghost" for="import">Restore a backup</label><input class="vh" type="file" id="import" accept="application/json,.json"><button class="btn ghost" type="button" id="reset">Start over</button></div>
   <p id="msg" role="status"></p>
-  <p class="small">Courses, code repositories and job listings were checked on 16 December 2026, and later additions on 29 December. All courses and papers here are free to follow online. Prices, quotas and course pages change, so trust the linked page over this one.</p>
+  <p class="small">Courses, code repositories and job listings were checked on 16 December 2026, and later additions on 29 and 30 December. All courses, papers and problems here are free to use online. Prices, quotas and course pages change, so trust the linked page over this one.</p>
 </div></footer>
 <script src="characters.js"></script>
 <script src="path-data.js"></script>
